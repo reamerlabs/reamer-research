@@ -1,62 +1,108 @@
 # Reamer Research
 
-A backtesting and live trading engine for Python and C++, from
-[Reamer Labs](https://reamerlabs.com). Install it with pip or include one
-C++ header. Write a strategy as a function or a class, backtest it with
-tick-level fills on a seeded path inside each bar, check every trade in
-visual trade diagnostics, then send the same orders live through your own
-broker.
+Reamer Research is a quant workstation built on a high-performance C++ core.
+Describe a strategy in plain English, and your AI agent writes it, backtests
+it and shows you every trade.
 
+**[Website](https://reamerlabs.com/products/reamer-research)** ·
+**[Tour](https://reamerlabs.com/tour)** ·
+**[App docs](https://reamerlabs.com/docs/research-app)** ·
 **[PyPI](https://pypi.org/project/reamer-research/)** ·
-**[Download](https://reamerlabs.com/download)** ·
-**[Docs](https://reamerlabs.com/docs)** ·
 **[Examples](https://github.com/reamerlabs/reamer-research-examples)** ·
-**[MCP server](https://github.com/reamerlabs/reamer-research-mcp)** ·
 **[Pricing](https://reamerlabs.com/pricing)**
 
-Linux x86-64 · macOS on Apple silicon · Windows through WSL2 · Python 3.9+ · C++20
+Linux x86-64 · macOS on Apple silicon · Windows x64 · Python 3.10+
+
+![One request: the agent writes a moving-average strategy, backtests it and opens its trades](https://media.reamerlabs.com/research-5/hero.gif)
 
 ## Install
 
 ```bash
 pip install reamer-research
+reamer-research
 ```
 
-The Python package is on [PyPI](https://pypi.org/project/reamer-research/),
-with the compiled engine and the visual trade diagnostics tool inside it.
-No key and no sign-up: without a licence it runs in Evaluation Mode.
+The app opens in your browser and runs on your own computer. A new
+workspace starts with a sample 5-minute bar file, so the first backtest
+needs no data of your own. No key and no sign-up: without a licence it runs
+in Evaluation Mode.
 
-## First run
+## Your agent, your sign-in
+
+You chat with the AI coding agent you already use, on its own sign-in or an
+API key kept in your system keychain. The app pays for no model usage, and
+your prompts, strategies and keys stay on your computer.
+
+| Agent | Sign-in or key |
+|---|---|
+| Claude Code (default) | `claude`, or an Anthropic API key |
+| Codex CLI | `codex login`, or an OpenAI API key |
+| Gemini CLI | `gemini`, or a Gemini API key |
+| Cursor CLI | `cursor-agent login`, or a Cursor API key |
+| OpenCode | `opencode auth login`, or a key for the model's provider |
+
+By default the app asks before every file edit and every backtest. The agent
+gets file tools inside the workspace, the backtest engine and the analysis
+kernel, and no shell.
+
+## Six tabs
+
+| Tab | Shows |
+|---|---|
+| Strategy | The strategy files your agent writes: plain Python in your own folder. |
+| Data | Your bar files with a preview. Ask for bars and your agent downloads them from your Alpaca or Databento account, or drop in your own CSV files. |
+| Analysis | Python cells with numpy, pandas and matplotlib in a persistent kernel. |
+| Backtest | Metric tiles, every metric, rejected orders with their reasons, closed trades and Monte Carlo. Every order fills tick by tick on a seeded path inside each bar, with spread, slippage, commission and swap; a fixed seed gives byte-identical results. |
+| Trade diagnostics | The equity curve, the drawdown and every closed trade on its own chart, with entry, exit, stop and target. |
+| Live | One strategy on up to 50 symbols at Alpaca, a crypto exchange through ccxt or Interactive Brokers, paper or live. |
+
+![Every trade on its own chart, with entry, exit, stop and target](https://media.reamerlabs.com/research-5/diagnostics.gif)
+
+**Live trading is still in testing. Use it with caution. Any losses from
+faulty functionality are the user's responsibility.** Only your click starts
+a run: real money takes the account id typed in, a max notional and a max
+position, and your agent cannot start, confirm or stop a run.
+
+## Evaluation Mode and pricing
+
+Without a licence, each backtest runs on one ticker over at most 30 days or
+50,000 bars, whichever comes first, and live trading is off. A run past a
+limit stops with a message that names the limit.
+
+A [Reamer Research licence](https://reamerlabs.com/pricing) is $20 per seat
+per month, cancel any time, and removes every limit. Click **Get Licence**
+in the app to buy one there.
+
+## Compared with other platforms
+
+- [Reamer Research and QuantConnect](https://reamerlabs.com/vs/quantconnect)
+- [Reamer Research and AmiBroker](https://reamerlabs.com/vs/amibroker)
+- [Reamer Research and MultiCharts](https://reamerlabs.com/vs/multicharts)
+- [Reamer Research and Wealth-Lab](https://reamerlabs.com/vs/wealthlab)
+
+## For quants who code
+
+The same C++ core is a Python library and a one-header C++ wrapper, for
+scripts and pipelines of your own:
 
 ```bash
-pip install reamer-research
-git clone https://github.com/reamerlabs/reamer-research-examples
-cd reamer-research-examples/python
-python3 examples/quickstart.py
+pip install reamer-py
 ```
 
-To backtest from Claude Code, Claude Desktop or Cursor, the
-[MCP server](https://github.com/reamerlabs/reamer-research-mcp) installs the
-engine with itself: `claude mcp add reamer-research -- uvx reamer-research-mcp`.
-
-## The full kit
-
-For C++, and to activate a licence with `reamer-license`. The links below
-always serve the latest release, straight from Reamer Labs.
-No key and no sign-up.
+The C++ header and library, and the `reamer-license` tool for activating a
+licence outside the app, come in the kit. The links below always serve the
+latest release, straight from Reamer Labs. No key and no sign-up.
 
 | Platform | Kit |
 |---|---|
-| Linux x86-64, Windows through WSL2 | [Download the Linux kit](https://licenses.reamerlabs.com/evaluation/research/linux_x86_64) |
+| Linux x86-64 | [Download the Linux kit](https://licenses.reamerlabs.com/evaluation/research/linux_x86_64) |
 | macOS 11 or later, Apple silicon | [Download the macOS kit](https://licenses.reamerlabs.com/evaluation/research/macosx_11_0_arm64) |
+| Windows x64 | [Download the Windows kit](https://licenses.reamerlabs.com/evaluation/research/win_amd64) |
 
 Every file, with its SHA-256 checksum and signature, is listed at
 [licenses.reamerlabs.com/evaluation/research](https://licenses.reamerlabs.com/evaluation/research).
-Each kit holds the C++ header and library, the `reamer-license` tool, the
-same Python wheel as PyPI, the visual trade diagnostics tool, example
-strategies, sample data and the documentation.
 
-## A strategy
+### A strategy
 
 ATR band reversion with a take profit and a stop loss on every entry, on
 the sample bars from the examples repository:
@@ -82,7 +128,8 @@ def on_bar(d):
 print(rr.backtest(on_bar, "AAPL.csv", lookback=20, open_viewer=True))
 ```
 
-The same strategy in C++20:
+A strategy can also be a class or an object with `on_bar`. The same
+strategy in C++20:
 
 ```cpp
 #include <reamer_research.hpp>
@@ -112,18 +159,17 @@ c++ -std=c++20 -O2 atr.cpp -I$KIT/include -L$KIT/lib -lreamer_research -Wl,-rpat
 
 CMake `find_package(ReamerResearch)` and pkg-config `reamer-research` also work.
 
-## Features
+### Library features
 
 | Area | Feature |
 |---|---|
-| Languages | A Python package on PyPI (`pip install reamer-research`); one C++20 header; a stable C ABI for Rust, Go, Julia, C# or any language that calls C. |
-| Strategies | A function, a class or an object with `on_bar`. |
+| Languages | Python (`pip install reamer-py`), one C++20 header, and a stable C ABI for Rust, Go, Julia, C# or any language that calls C. |
 | Data | CSV, pandas DataFrames, NumPy arrays and memory-mapped `.bin` files. Bars of any type: time, tick, volume, dollar or your own rule. Multi-ticker on one clock. Alpaca and Databento fetchers. |
-| Execution | Each bar replayed as a seeded tick path with bid, ask, spread and slippage. Market, limit and stop orders, brackets, time in force. Spread, slippage, commission, swap and margin per ticker, under a [public execution spec](https://reamerlabs.com/docs/execution-spec). |
-| Results | Visual trade diagnostics: every closed trade on its own bars, beside every value the strategy printed. A JSON report with 31 metrics. Monte Carlo. Byte-identical runs for the same seed. |
-| Live | The relay sends the orders `on_bar` returns to an [open-source receiver](https://reamerlabs.com/docs/research-live) that places them with your broker. |
+| Execution | Market, limit and stop orders, brackets, time in force. Spread, slippage, commission, swap and margin per ticker, under a [public execution spec](https://reamerlabs.com/docs/execution-spec). |
+| Results | Visual trade diagnostics, a JSON report with 31 metrics, Monte Carlo, byte-identical runs for the same seed. |
+| Live | The relay sends the orders `on_bar` returns to a receiver with brokers for Alpaca, ccxt and Interactive Brokers ([live trading](https://reamerlabs.com/docs/research-live)). In testing. |
 
-## Speed
+### Speed
 
 In [What a Backtest Costs](https://reamerlabs.com/papers/what-a-backtest-costs.pdf),
 on one AMD EPYC 9575F with Reamer Research 4.6.0, one 500,000-bar backtest
@@ -133,36 +179,30 @@ same strategy and data, Backtrader took 15.04 s, QuantConnect LEAN
 results are in the
 [benchmark repository](https://github.com/reamerlabs/research-engine-benchmark).
 
-## Evaluation Mode and pricing
-
-Without a licence, each backtest runs on one ticker over at most 30 days or
-50,000 bars, whichever comes first, and live trading is off. A run past a
-limit stops with an error that names the limit. Monte Carlo and visual
-trade diagnostics work within the limits.
-
-A [Reamer Research licence](https://reamerlabs.com/pricing) is $20 per seat
-per month, cancel any time, and removes every limit. The same code runs
-unchanged.
-
-## Porting from another engine
+### Porting from another engine
 
 - [From Backtrader](https://reamerlabs.com/faq/port-backtrader-strategy)
 - [From NautilusTrader](https://reamerlabs.com/faq/port-nautilustrader-strategy)
 - [From QuantConnect LEAN](https://reamerlabs.com/faq/port-quantconnect-lean-algorithm)
 
+To backtest with the library from Claude Desktop, Cursor or another MCP
+client, see the [MCP server](https://github.com/reamerlabs/reamer-research-mcp).
+
 ## Licence
 
-This repository holds documentation only. The engine is commercial software
-under the Reamer Labs Software License Agreement, `LICENSE.txt` in each
-kit and in the wheel, whose Section 2B grants Evaluation Mode without payment or a key.
-Install it only from [PyPI](https://pypi.org/project/reamer-research/), the
-links above or [reamerlabs.com/download](https://reamerlabs.com/download). Terms:
+This repository holds documentation only. Reamer Research is commercial
+software under the Reamer Labs Software License Agreement, `LICENSE.txt` in
+each kit and wheel, whose Section 2B grants Evaluation Mode without payment
+or a key. Install it only from PyPI
+([reamer-research](https://pypi.org/project/reamer-research/),
+[reamer-py](https://pypi.org/project/reamer-py/)), the links above or
+[reamerlabs.com/download](https://reamerlabs.com/download). Terms:
 [reamerlabs.com/terms](https://reamerlabs.com/terms).
 
 ## Support
 
 Bug reports, questions and feature requests: open an
-[issue](https://github.com/reamerlabs/reamer-research/issues). Licence keys,
-billing and anything private: support@reamerlabs.com, answered on a
-best-effort basis. All Reamer Labs repositories:
-[github.com/reamerlabs](https://github.com/reamerlabs).
+[issue](https://github.com/reamerlabs/reamer-research/issues), or ask your
+agent in the app to draft one for you. Licence keys, billing and anything
+private: support@reamerlabs.com, answered on a best-effort basis. All
+Reamer Labs repositories: [github.com/reamerlabs](https://github.com/reamerlabs).
