@@ -50,16 +50,16 @@ kernel, and no shell.
 | Tab | Shows |
 |---|---|
 | Strategy | The strategy files your agent writes: plain Python in your own folder. |
-| Data | Your bar files with a preview. Ask for bars and your agent downloads them from your Alpaca or Databento account, or drop in your own CSV files. |
+| Data | Your bar files with a preview. Ask for bars and your agent downloads them from your Alpaca or Databento account or a MetaTrader 5 terminal on Windows, or drop in your own CSV files. |
 | Analysis | Python cells with numpy, pandas and matplotlib in a persistent kernel. |
 | Backtest | Metric tiles, every metric, rejected orders with their reasons, closed trades and Monte Carlo. Every order fills tick by tick on a seeded path inside each bar, with spread, slippage, commission and swap; a fixed seed gives byte-identical results. |
 | Trade diagnostics | The equity curve, the drawdown and every closed trade on its own chart, with entry, exit, stop and target. |
-| Live | One strategy on up to 50 symbols at Alpaca, a crypto exchange through ccxt or Interactive Brokers, paper or live. |
+| Live | One strategy on up to 50 symbols at Alpaca, a crypto exchange through ccxt or a MetaTrader 5 broker on Windows, paper or live. |
 
 ![Every trade on its own chart, with entry, exit, stop and target](https://media.reamerlabs.com/research-5/diagnostics.gif)
 
-**Live trading is still in testing. Use it with caution. Any losses from
-faulty functionality are the user's responsibility.** Only your click starts
+**Use live trading with caution. Any losses from faulty functionality are
+the user's responsibility.** Only your click starts
 a run: real money takes the account id typed in, a max notional and a max
 position, and your agent cannot start, confirm or stop a run.
 
@@ -164,10 +164,10 @@ CMake `find_package(ReamerResearch)` and pkg-config `reamer-research` also work.
 | Area | Feature |
 |---|---|
 | Languages | Python (`pip install reamer-py`), one C++20 header, and a stable C ABI for Rust, Go, Julia, C# or any language that calls C. |
-| Data | CSV, pandas DataFrames, NumPy arrays and memory-mapped `.bin` files. Bars of any type: time, tick, volume, dollar or your own rule. Multi-ticker on one clock. Alpaca and Databento fetchers. |
+| Data | CSV, pandas DataFrames, NumPy arrays and memory-mapped `.bin` files. Bars of any type: time, tick, volume, dollar or your own rule. Multi-ticker on one clock. Alpaca, Databento and MetaTrader 5 (Windows) fetchers. |
 | Execution | Market, limit and stop orders, brackets, time in force. Spread, slippage, commission, swap and margin per ticker, under a [public execution spec](https://reamerlabs.com/docs/execution-spec). |
 | Results | Visual trade diagnostics, a JSON report with 31 metrics, Monte Carlo, byte-identical runs for the same seed. |
-| Live | The relay sends the orders `on_bar` returns to a receiver with brokers for Alpaca, ccxt and Interactive Brokers ([live trading](https://reamerlabs.com/docs/research-live)). In testing. |
+| Live | The relay sends the orders `on_bar` returns to a receiver with brokers for Alpaca, ccxt and MetaTrader 5 on Windows ([live trading](https://reamerlabs.com/docs/research-live)). |
 
 ### Speed
 
