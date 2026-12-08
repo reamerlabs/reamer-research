@@ -1,8 +1,9 @@
 # Reamer Research
 
-Reamer Research is an AI-driven research, backtesting, and live trading workstation built on a high-performance C++ core.
-Describe a strategy in plain English, and your AI agent writes it, backtests
-it and shows you every trade.
+Reamer Research is an AI-driven research, backtesting, and live trading
+workstation built on a high-performance C++ core. Describe a strategy in
+plain English, and your AI agent writes it, backtests it and shows you every
+trade.
 
 **[Website](https://reamerlabs.com/products/reamer-research)** ·
 **[Tour](https://reamerlabs.com/tour)** ·
@@ -18,11 +19,12 @@ Linux x86-64 · macOS on Apple silicon · Windows x64 · Python 3.10+
 ## Install
 
 ```bash
-pip install reamer-research
+uv tool install reamer-research
 reamer-research
 ```
 
-The app opens in your browser and runs on your own computer. A new
+Without uv, `pip install reamer-research` in a virtual environment also
+works. The app opens in your browser and runs on your own computer. A new
 workspace starts with a sample 5-minute bar file, so the first backtest
 needs no data of your own. No key and no sign-up: without a licence it runs
 in Evaluation Mode.
@@ -54,7 +56,7 @@ kernel, and no shell.
 | Analysis | Python cells with numpy, pandas and matplotlib in a persistent kernel. |
 | Backtest | Metric tiles, every metric, rejected orders with their reasons, closed trades and Monte Carlo. Every order fills tick by tick on a seeded path inside each bar, with spread, slippage, commission and swap; a fixed seed gives byte-identical results. |
 | Trade diagnostics | The equity curve, the drawdown and every closed trade on its own chart, with entry, exit, stop and target. |
-| Live | One strategy on up to 50 symbols at Alpaca, a crypto exchange through ccxt or a MetaTrader 5 broker on Windows, paper or live. |
+| Live | One strategy on any number of symbols at Alpaca, a crypto exchange through ccxt or a MetaTrader 5 broker on Windows, paper or live, under limits you set, with loss stops and a kill switch. |
 
 ![Every trade on its own chart, with entry, exit, stop and target](https://media.reamerlabs.com/research-5/diagnostics.gif)
 
@@ -82,7 +84,7 @@ in the app to buy one there.
 
 ## For quants who code
 
-The same C++ core is a Python library and a one-header C++ wrapper, for
+The same C++ core is a Python package and a one-header C++ wrapper, for
 scripts and pipelines of your own:
 
 ```bash
@@ -185,7 +187,7 @@ results are in the
 - [From NautilusTrader](https://reamerlabs.com/faq/port-nautilustrader-strategy)
 - [From QuantConnect LEAN](https://reamerlabs.com/faq/port-quantconnect-lean-algorithm)
 
-To backtest with the library from Claude Desktop, Cursor or another MCP
+To backtest with the C++ core from Claude Desktop, Cursor or another MCP
 client, see the [MCP server](https://github.com/reamerlabs/reamer-research-mcp).
 
 ## Licence
