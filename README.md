@@ -23,8 +23,8 @@ uv tool install reamer-research
 reamer-research
 ```
 
-Without uv, `pip install reamer-research` in a virtual environment also
-works. The app opens in your browser and runs on your own computer. A new
+No uv yet? [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+first, or use `pipx install reamer-research`. The app opens in your browser and runs on your own computer. A new
 workspace starts with a sample 5-minute bar file, so the first backtest
 needs no data of your own. No key and no sign-up: without a licence it runs
 in Evaluation Mode.
