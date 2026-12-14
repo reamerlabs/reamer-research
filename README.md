@@ -67,8 +67,8 @@ position, and your agent cannot start, confirm or stop a run.
 
 ## Evaluation Mode and pricing
 
-Without a licence, each backtest runs on one ticker over at most 30 days or
-50,000 bars, whichever comes first, and live trading is off. A run past a
+Without a licence, each backtest runs on one ticker over at most 1,000 bars,
+and live trading is off. A run past a
 limit stops with a message that names the limit.
 
 A [Reamer Research licence](https://reamerlabs.com/pricing) is $20 per seat
